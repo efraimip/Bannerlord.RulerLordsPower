@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="RulerLordsPower/RulerLordsPower.csproj" Id="8e3bd1e3-db34-4de8-ac49-37368694c997">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+</Solution>
