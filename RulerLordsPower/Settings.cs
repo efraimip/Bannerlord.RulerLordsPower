@@ -11,24 +11,24 @@ namespace RulerLordsPower
     public sealed class ModSettingsData
     {
         public bool EnableKingdomRulers { get; set; } = true;
-        public int KingdomRulerAttributes { get; set; } = 10;
+        public int KingdomRulerAttributes { get; set; } = 9;
         public int KingdomRulerFocus { get; set; } = 10;
         public int KingdomRulerSkills { get; set; } = 300;
 
         public bool EnableClanRulers { get; set; } = false;
-        public int ClanRulerAttributes { get; set; } = 8;
-        public int ClanRulerFocus { get; set; } = 7;
-        public int ClanRulerSkills { get; set; } = 220;
+        public int ClanRulerAttributes { get; set; } = 7;
+        public int ClanRulerFocus { get; set; } = 8;
+        public int ClanRulerSkills { get; set; } = 240;
 
         public bool EnableVassalLords { get; set; } = false;
         public int VassalLordAttributes { get; set; } = 6;
-        public int VassalLordFocus { get; set; } = 5;
-        public int VassalLordSkills { get; set; } = 150;
+        public int VassalLordFocus { get; set; } = 7;
+        public int VassalLordSkills { get; set; } = 180;
 
-        public bool EnableWanderers { get; set; } = false;
+        public bool EnableWanderers { get; set; } = true;
         public int WandererAttributes { get; set; } = 5;
-        public int WandererFocus { get; set; } = 5;
-        public int WandererSkills { get; set; } = 120;
+        public int WandererFocus { get; set; } = 10;
+        public int WandererSkills { get; set; } = 140;
     }
 
     public static class McmManager
@@ -62,13 +62,13 @@ namespace RulerLordsPower
                 .SetFolderName("RulerLordsPower")
                 .SetSubFolder("");
 
-            AddSection(builder, 0, "1. Kingdom Rulers Only", "KingdomRulers", HeroCategory.KingdomRulers, caps,
+            AddSection(builder, 0, "1. Kingdom Rulers", "KingdomRulers", HeroCategory.KingdomRulers, caps,
                 () => Data.EnableKingdomRulers, v => Data.EnableKingdomRulers = v,
                 () => Data.KingdomRulerAttributes, v => Data.KingdomRulerAttributes = v,
                 () => Data.KingdomRulerFocus, v => Data.KingdomRulerFocus = v,
                 () => Data.KingdomRulerSkills, v => Data.KingdomRulerSkills = v);
 
-            AddSection(builder, 1, "2. Clan Rulers Only (Non-Kingdom Rulers)", "ClanRulers", HeroCategory.ClanRulers, caps,
+            AddSection(builder, 1, "2. Clan Rulers (Non-Kingdom Rulers)", "ClanRulers", HeroCategory.ClanRulers, caps,
                 () => Data.EnableClanRulers, v => Data.EnableClanRulers = v,
                 () => Data.ClanRulerAttributes, v => Data.ClanRulerAttributes = v,
                 () => Data.ClanRulerFocus, v => Data.ClanRulerFocus = v,
@@ -99,7 +99,7 @@ namespace RulerLordsPower
         {
             builder.CreateGroup(groupTitle, group => group
                 .SetGroupOrder(groupOrder)
-                .AddToggle($"Enable_{idPrefix}", $"Enable {groupTitle}",
+                .AddBool($"Enable_{idPrefix}", "Enable",
                     new ProxyRef<bool>(getEnable, setEnable),
                     b => b.SetOrder(0).SetRequireRestart(false)
                           .SetHintText($"Master toggle: When OFF, {groupTitle} will not be modified on new game start."))

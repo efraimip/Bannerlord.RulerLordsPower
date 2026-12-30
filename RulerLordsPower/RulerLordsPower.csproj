@@ -43,7 +43,7 @@
     <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
-    <OutputPath>D:\games\_steam\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\RecolorPricesDynamically\bin\Win64_Shipping_Client\</OutputPath>
+    <OutputPath>D:\games\_steam\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\RulerLordsPower\bin\Win64_Shipping_Client\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
     <Optimize>true</Optimize>
     <DebugType>pdbonly</DebugType>

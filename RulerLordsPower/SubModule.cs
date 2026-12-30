@@ -87,16 +87,36 @@ namespace RulerLordsPower
             ModSettingsData cfg = LoadConfigSafe();
 
             if (cfg.EnableKingdomRulers)
+            {
                 ApplyToCategory(HeroCategory.KingdomRulers, cfg);
+                InformationManager.DisplayMessage(new InformationMessage(
+                    "[Ruler Lords Power] Kingdom Rulers stats applied on game start.",
+                    Colors.Green));
+            }
 
             if (cfg.EnableClanRulers)
+            {
                 ApplyToCategory(HeroCategory.ClanRulers, cfg);
+                InformationManager.DisplayMessage(new InformationMessage(
+                    "[Ruler Lords Power] Clan Rulers stats applied on game start.",
+                    Colors.Green));
+            }
 
             if (cfg.EnableVassalLords)
+            {
                 ApplyToCategory(HeroCategory.VassalLords, cfg);
+                InformationManager.DisplayMessage(new InformationMessage(
+                    "[Ruler Lords Power] Vassal & Non-Ruler Lords stats applied on game start.",
+                    Colors.Green));
+            }
 
             if (cfg.EnableWanderers)
+            {
                 ApplyToCategory(HeroCategory.Wanderers, cfg);
+                InformationManager.DisplayMessage(new InformationMessage(
+                    "[Ruler Lords Power] Wanderers & Recruitable Heroes stats applied on game start.",
+                    Colors.Green));
+            }
         }
 
         public static void ApplyCategoryManually(HeroCategory category)
