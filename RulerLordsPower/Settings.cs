@@ -99,7 +99,7 @@ namespace RulerLordsPower
         {
             builder.CreateGroup(groupTitle, group => group
                 .SetGroupOrder(groupOrder)
-                .AddBool($"Enable_{idPrefix}", "Enable",
+                .AddToggle($"Enable_{idPrefix}", $"Enable {groupTitle}",
                     new ProxyRef<bool>(getEnable, setEnable),
                     b => b.SetOrder(0).SetRequireRestart(false)
                           .SetHintText($"Master toggle: When OFF, {groupTitle} will not be modified on new game start."))
